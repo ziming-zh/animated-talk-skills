@@ -91,7 +91,8 @@ def main():
             warn.append("array not found: " + x[:60])
         s = s.replace(x, json.dumps(y, ensure_ascii=False))
     strings = {**UI_STRINGS, **tr.get("strings", {})}
-    s = re.sub(r'"((?:[^"\\\n]|\\.)*)"', lambda m: json.dumps(strings[m.group(1)], ensure_ascii=False) if m.group(1) in strings else m.group(0), s)
+    # a scene id is never stage text: skip `id: "..."`, so a label that happens to equal an id can't rename the scene
+    s = re.sub(r'(?<!id: )"((?:[^"\\\n]|\\.)*)"', lambda m: json.dumps(strings[m.group(1)], ensure_ascii=False) if m.group(1) in strings else m.group(0), s)
 
     if a.article:
         here = os.path.dirname(os.path.abspath(__file__))

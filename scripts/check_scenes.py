@@ -6,7 +6,7 @@
 Reports, per page: a syntax or runtime error in the story code; scenes whose shape the build scripts
 can't find (id, act, title, steps, svg in that order); steps that are empty; and SVG elements placed
 below y = 560 (under the subtitles) or outside the 1200 x 675 stage. It cannot judge layout or
-overlaps: look at the scenes in a browser for that.
+overlaps, and it checks an element moved with `m` at its position before the move: look at the scenes in a browser for that (scripts/stills.js).
 """
 import json, os, re, subprocess, sys, tempfile
 

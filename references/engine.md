@@ -55,7 +55,7 @@ The fields:
 | `fx` | Entrance: `"rise"`, `"pop"`, `"draw"` (strokes draw in; paths only), `"grow-x"`, `"grow-y"`. With no fx, a plain fade |
 | `dur`, `tt` | Duration of the draw, or of the transition |
 | `m: k, mx, my, ms, md` | From step k, move by (mx, my), scale by ms, after a delay of md seconds |
-| `count: n, from, fmt: "{}×", cdur` | A number that counts from `from` to n when it shows |
+| `count: n, from, fmt: "{}×", cdur` | A number that counts from `from` to n when it shows (whole numbers only: it rounds) |
 | `type: true, tdur` | Text that types itself in |
 | `act: "play"` | Clicking it starts autoplay (`"replay"` restarts from the beginning) |
 | `c`, `st` | Extra classes (`"spin"`, `"cta"`); extra inline style |
@@ -68,7 +68,7 @@ The fields:
 |---|---|---|
 | `T(x, y, str \| [lines], o)` | text | `size`, `lh`, `f: "disp" \| "mono"`, `col`, `a: "middle" \| "end"`, `w` (weight), `ls`, `it`, `raw` |
 | `B(x, y, w, h, label \| [lines], o)` | a box with a centred label | `k` (kind), `r`, `size`, `sub` (a smaller second label), `ss`, `a: "start"`, `pad`, `dash`, `f`, `sf`, `extra` |
-| `P(d, o)` / `L(x1, y1, x2, y2, o)` | a path or line | `col`, `sw`, `dash`, `fx: "draw"` |
+| `P(d, o)` / `L(x1, y1, x2, y2, o)` | a path or line | `col`, `sw`, `dash`, `fx: "draw"` (not with `dash`: drawing in overrides the dash pattern; `AR` keeps it) |
 | `AR(x1, y1, x2, y2, o)` / `ARC([x1, y1, c1x, c1y, c2x, c2y, x2, y2], o)` | an arrow or curved arrow; draws in, and the head follows | `col`, `sw`, `hs`, `dash` |
 | `CK(x, y, z, col, o)` / `XX(...)` | a check mark or a cross | `sw` |
 | `circ(cx, cy, r, o)`, `badge(cx, cy, r, "ok" \| "bad", o)` | a circle; a filled disc with a check or a cross | |
@@ -151,6 +151,7 @@ Python heredocs with Chinese text can fail with "Non-UTF-8 code". Write such edi
 - Serve the talk folder with `python3 -m http.server <port> --bind 127.0.0.1`, run in the background. First check the port is free (`lsof -iTCP:<port> -sTCP:LISTEN`): another project may already be serving on it.
 - Open it in the browser pane. Add `?v=N` to bust the cache after edits.
 - Step with the arrow keys and screenshot the steps that changed. Check the console for errors. Missing voice clips show up as 404s until `make_voice.py` runs.
+- To see every step of every scene at once, run `scripts/stills.js` in the page (the JavaScript tool of the browser pane). It draws each step's end state on one scrolling overlay, and works even when the pane is hidden. Reload afterwards.
 - Check the layout at phone width with `resize_window` preset `mobile`. Reset it to `desktop` afterwards.
 - **When the pane is hidden, CSS transitions and requestAnimationFrame freeze**, so screenshots show half-finished states. Before judging layout, inject a style that turns transitions off. **Reload the page when done:** the author watches the same pane, and a leftover style makes the animations look as if they had been removed.
 - Open the article and check every figure and caption.
