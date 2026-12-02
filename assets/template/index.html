@@ -386,7 +386,7 @@ function at(o = {}, base = "") {
   if (o.s != null) a += ` data-s="${o.s}"`;
   if (o.x != null) a += ` data-x="${o.x}"`;
   if (o.m != null) a += ` data-m="${o.m}"`;
-  if (o.count != null) a += ` data-count="${o.count}" data-from="${o.from ?? 0}" data-fmt="${esc(o.fmt || "{}")}" data-dur="${o.cdur || 1200}"`;
+  if (o.count != null) a += ` data-count="${o.count}" data-from="${o.from ?? 0}" data-fmt="${esc(o.fmt || "{}")}" data-dur="${o.cdur || 1200}" data-dec="${o.dec || 0}"`;
   if (o.type) a += ` data-type="1" data-dur="${o.tdur || 900}"`;
   if (o.act) a += ` data-act="${o.act}"`;
   let st = "";
@@ -656,7 +656,7 @@ scene({
 
   /* numbers that count and text that types */
   const delayOf = el => { const m = /--d:([\d.]+)s/.exec(el.getAttribute("style") || ""); return m ? parseFloat(m[1]) * 1000 : 0; };
-  const fmt = (el, v) => el.dataset.fmt.replace("{}", Math.round(v).toLocaleString("en-US"));
+  const fmt = (el, v) => { const k = +(el.dataset.dec || 0); return el.dataset.fmt.replace("{}", v.toLocaleString("en-US", { minimumFractionDigits: k, maximumFractionDigits: k })); };
   const stop = el => { if (el._raf) cancelAnimationFrame(el._raf); el._raf = 0; };
   function finish(el) {
     stop(el);

@@ -90,9 +90,29 @@ def main():
         if x not in s:
             warn.append("array not found: " + x[:60])
         s = s.replace(x, json.dumps(y, ensure_ascii=False))
-    strings = {**UI_STRINGS, **tr.get("strings", {})}
-    # a scene id is never stage text: skip `id: "..."`, so a label that happens to equal an id can't rename the scene
-    s = re.sub(r'(?<!id: )"((?:[^"\\\n]|\\.)*)"', lambda m: json.dumps(strings[m.group(1)], ensure_ascii=False) if m.group(1) in strings else m.group(0), s)
+    # Stage strings are replaced only inside the story section, so they can't touch the player's code
+    # (a label "next" or "play" would otherwise break it); the player's own words are replaced in the rest.
+    # A scene id is never stage text: `id: "..."` is skipped, so a label equal to an id can't rename the scene.
+    lit = r'(?<!id: )"((?:[^"\\\n]|\\.)*)"'
+    used = set()
+    def swap(table):
+        def f(m):
+            if m.group(1) in table:
+                used.add(m.group(1))
+                return json.dumps(table[m.group(1)], ensure_ascii=False)
+            return m.group(0)
+        return f
+    start, end = "/* ---------- the story ---------- */", "/* ---------- the player ---------- */"
+    if start in s and end in s:
+        i, j = s.index(start), s.index(end)
+        s = (re.sub(lit, swap(UI_STRINGS), s[:i]) + re.sub(lit, swap({**UI_STRINGS, **tr.get("strings", {})}), s[i:j])
+             + re.sub(lit, swap(UI_STRINGS), s[j:]))
+    else:
+        warn.append("story markers not found: stage strings replaced across the whole page")
+        s = re.sub(lit, swap({**UI_STRINGS, **tr.get("strings", {})}), s)
+    for k in tr.get("strings", {}):
+        if k not in used:
+            warn.append("string not found on the stage: " + k[:60])
 
     if a.article:
         here = os.path.dirname(os.path.abspath(__file__))

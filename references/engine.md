@@ -55,7 +55,7 @@ The fields:
 | `fx` | Entrance: `"rise"`, `"pop"`, `"draw"` (strokes draw in; paths only), `"grow-x"`, `"grow-y"`. With no fx, a plain fade |
 | `dur`, `tt` | Duration of the draw, or of the transition |
 | `m: k, mx, my, ms, md` | From step k, move by (mx, my), scale by ms, after a delay of md seconds |
-| `count: n, from, fmt: "{}×", cdur` | A number that counts from `from` to n when it shows (whole numbers only: it rounds) |
+| `count: n, from, fmt: "{}×", cdur, dec` | A number that counts from `from` to n when it shows, with `dec` decimals (default 0) |
 | `type: true, tdur` | Text that types itself in |
 | `act: "play"` | Clicking it starts autoplay (`"replay"` restarts from the beginning) |
 | `c`, `st` | Extra classes (`"spin"`, `"cta"`); extra inline style |
@@ -63,6 +63,8 @@ The fields:
 `G(inner, o)` groups elements. When a group both fades and moves, `G` splits it into two nested groups so the two transforms don't fight. To scale a whole drawing, wrap it: ``s += `<g transform="translate(-300 -92) scale(1.25)">${inner}</g>` ``.
 
 ## 4. Helpers
+
+The helpers and constants below, and `NS`, `esc`, `at`, `head`, `headAnim`, `SCENES`, `scene`, `ACTS`, `RAIL`, `PARTS` and `chapter`, are already declared on the page. A story that declares one of these names again fails to load ("Cannot declare a const variable twice"); pick other names for the story's own helpers.
 
 | Helper | Draws | Notable options |
 |---|---|---|
