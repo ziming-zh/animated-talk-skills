@@ -43,7 +43,7 @@ The fields:
 - `title`: shown under the stage. Make it state the claim.
 - `steps`: one narration string per step. The number of steps is the number of beats in the scene.
 - `svg()`: returns SVG markup for a 1200 × 675 box. Keep content above y ≈ 560, because the subtitles cover the bottom band.
-- `cont: true` (optional, written before `id` on the same line): the scene opens on the last scene's picture, so the player fades it in place without the zoom. See `scenes.md` §5.
+- `cont: true` (optional, written before `id` on the same line): the scene opens on the last scene's picture, so the player fades it in place without the zoom. See `scenes.md` §5. The scene before a `cont` scene skips the slow camera push, so the picture the next scene opens on is not scaled.
 
 ## 3. Step attributes: every helper takes an options object `o`
 

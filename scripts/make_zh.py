@@ -113,6 +113,13 @@ def main():
     for k in tr.get("strings", {}):
         if k not in used:
             warn.append("string not found on the stage: " + k[:60])
+    # English words left on the Chinese stage: a label with two or more plain English words, no code characters
+    if start in s and end in s:
+        story = s[s.index(start):s.index(end)]
+        left = sorted({m.group(1) for m in re.finditer(r'(?<!id: )"([A-Za-z][A-Za-z ,\'’:;-]*)"', story)
+                       if " " in m.group(1).strip() and len(re.findall(r"[A-Za-z]{3,}", m.group(1))) >= 2})
+        for t in left:
+            warn.append("English left on the stage (translate it, or ignore if it is a term): " + t[:60])
 
     if a.article:
         here = os.path.dirname(os.path.abspath(__file__))
