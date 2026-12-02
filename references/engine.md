@@ -62,6 +62,10 @@ The fields:
 
 `G(inner, o)` groups elements. When a group both fades and moves, `G` splits it into two nested groups so the two transforms don't fight. To scale a whole drawing, wrap it: ``s += `<g transform="translate(-300 -92) scale(1.25)">${inner}</g>` ``.
 
+## 3b. Numbers in the narration
+
+`steps` must stay plain string literals (the build scripts read them as JSON), so the narration can't compute its numbers. Compute every number in the story, then check the narration against it: end the story with a small check that, for each step, finds each number the step says and compares it with the computed value, and throws on a mismatch. `check_scenes.py` runs the story, so a stale number then fails the check.
+
 ## 4. Helpers
 
 The helpers and constants below, and `NS`, `esc`, `at`, `head`, `headAnim`, `SCENES`, `scene`, `ACTS`, `RAIL`, `PARTS` and `chapter`, are already declared on the page. A story that declares one of these names again fails to load ("Cannot declare a const variable twice"); pick other names for the story's own helpers.
@@ -128,6 +132,8 @@ Keep the article in `article/en.json` and insert it with `scripts/make_article.p
 | `make_zh.py --src talk/index.html --narr zh/narration.json --strings zh/strings.json --article article/zh.json` | Writes `talk/zh/index.html`; read its warnings |
 | `make_music.py --out talk/music.m4a [--style calm\|bright\|deep\|pulse\|dusk]` | A 48–77 s seamless ambient loop in one of five styles (`--list` describes them); default `calm` |
 | `levels.py talk/music.m4a talk/voice/start-0.m4a talk/zh/voice/start-0.m4a` | How far the music sits under the voice, and where its sound is |
+| `render_cuts.py talk/index.html cuts.png` | For every `cont` scene, the previous scene's last frame next to this scene's opening frame, with headless Chrome: a carried element that jumps shows at once. |
+| `render_steps.py talk/index.html outdir [dark]` | Every step of every scene as PNGs (one per scene), with headless Chrome, to review layout without a browser pane. |
 | `check_scenes.py talk/index.html talk/zh/index.html` | Runs every scene's `svg()` under macOS JavaScriptCore, without a browser: reports script errors, scenes the build scripts can't parse, empty steps, and elements under the subtitles or off the stage. It can't see overlaps. |
 
 The TTS engines live in `~/.local/share/tts`. The scripts re-run themselves under the right venv:
