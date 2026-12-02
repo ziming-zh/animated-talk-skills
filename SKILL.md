@@ -173,7 +173,8 @@ Details are in `references/narration.md`.
   - Re-run it after every narration edit. A narration edit isn't done until the voice matches it.
 - **Subtitles** are drawn on the picture, one short line at a time, timed to the voice.
   - Nothing that moves goes under the stage. Two moving things split attention.
-- **Music:** run `scripts/make_music.py`.
+- **Music:** run `scripts/make_music.py --style <style>`.
+  - Five styles: `calm`, `bright`, `deep`, `pulse`, `dusk` (`--list` describes them). Pick one that fits the talk, and vary it across a series of talks.
   - It is original, so there is no licensing question.
   - It starts with the voice, under autoplay or when stepping by hand, and dips while the voice speaks.
   - Check it with `scripts/levels.py`: it must still be heard under the voice on laptop speakers.

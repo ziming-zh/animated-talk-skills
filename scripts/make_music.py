@@ -9,7 +9,8 @@ under the narration. Everything is laid down circularly, so the loop is seamless
 Writes music.m4a next to the page. The player plays it whenever the voice does,
 and dips it while the voice speaks.
 
-  python3 make_music.py --out path/to/talk/music.m4a
+  python3 make_music.py --out path/to/talk/music.m4a [--style calm|bright|deep|pulse|dusk]
+  python3 make_music.py --list
 Runs under the Kokoro venv in ~/.local/share/tts (it needs numpy and soundfile).
 """
 import os, subprocess, sys, tempfile
@@ -23,28 +24,55 @@ except ImportError:
     os.execv(py, [py, os.path.abspath(__file__)] + sys.argv[1:])
 
 import argparse
+# Each style is its own loop: chords (midi notes), bass roots, a bell line per chord, seconds per chord,
+# how fast a bell dies away, and how loud the bells sit against the pad. All keep the melody and an
+# upper pad layer above 400 Hz, so they stay audible under the voice on laptop speakers.
+STYLES = {
+    "calm":  dict(desc="soft and even: Fmaj7 G6 Em7 Am7", bar=4.0, decay=1.7, bell=0.06, seed=7,
+                  chords=[[53, 57, 60, 64], [55, 59, 62, 64], [52, 55, 59, 62], [57, 60, 64, 67]], roots=[41, 43, 40, 45],
+                  bells=[[72, 76, 79, 76, 72, 69, None, None], [71, 74, 76, 74, 71, None, 67, None],
+                         [71, 67, 64, 67, 71, None, None, 74], [72, 69, 64, 69, 72, None, 76, None]]),
+    "bright": dict(desc="light and forward: C G/B Am F, a little quicker", bar=3.2, decay=2.4, bell=0.065, seed=11,
+                  chords=[[48, 55, 60, 64], [47, 55, 59, 62], [45, 52, 57, 60], [41, 53, 57, 60]], roots=[36, 35, 33, 29],
+                  bells=[[76, 79, 84, 79, 76, None, 72, None], [74, 79, 83, 79, None, 74, None, 71],
+                         [72, 76, 81, 76, 72, None, 69, None], [72, 77, 81, None, 77, 72, None, 69]]),
+    "deep":  dict(desc="slow and thoughtful: Dm9 Bbmaj7 Fmaj7 C6", bar=4.8, decay=1.2, bell=0.075, seed=3,
+                  chords=[[50, 57, 60, 64], [46, 53, 57, 62], [41, 52, 57, 60], [48, 55, 57, 64]], roots=[38, 34, 41, 36],
+                  bells=[[74, None, 69, None, 72, None, None, None], [74, None, 70, 69, None, None, 65, None],
+                         [72, None, 69, None, 64, None, None, 67], [67, None, 69, None, 72, None, None, None]]),
+    "pulse": dict(desc="steady motion: Am F C G with a running arpeggio", bar=3.0, decay=3.2, bell=0.055, seed=21,
+                  chords=[[45, 52, 57, 60], [41, 53, 57, 60], [48, 52, 55, 60], [43, 50, 55, 59]], roots=[33, 29, 36, 31],
+                  bells=[[69, 72, 76, 72, 69, 72, 76, 81], [69, 72, 77, 72, 69, 72, 77, 81],
+                         [67, 72, 76, 72, 67, 72, 76, 79], [67, 71, 74, 71, 67, 71, 74, 79]]),
+    "dusk":  dict(desc="warm and late: Ebmaj7 Cm7 Abmaj7 Bb6", bar=4.4, decay=1.5, bell=0.075, seed=5,
+                  chords=[[51, 55, 58, 62], [48, 55, 58, 63], [44, 51, 55, 60], [46, 53, 55, 62]], roots=[39, 36, 44, 34],
+                  bells=[[74, 70, 67, 70, 75, None, None, None], [72, 67, 63, None, 70, None, 67, None],
+                         [72, None, 68, 67, 63, None, 67, None], [74, 70, None, 65, 70, None, 74, None]]),
+}
 _ap = argparse.ArgumentParser()
-_ap.add_argument("--out", required=True, help="where to write music.m4a, next to the page")
-OUT = os.path.abspath(_ap.parse_args().out)
+_ap.add_argument("--out", help="where to write music.m4a, next to the page")
+_ap.add_argument("--style", default="calm", choices=sorted(STYLES), help="which loop to make (default: calm)")
+_ap.add_argument("--list", action="store_true", help="list the styles and exit")
+_args = _ap.parse_args()
+if _args.list:
+    for k in sorted(STYLES):
+        print(f"{k:7} {STYLES[k]['desc']}")
+    sys.exit(0)
+if not _args.out:
+    _ap.error("--out is required")
+OUT = os.path.abspath(_args.out)
+ST = STYLES[_args.style]
 SR = 44100
-BAR = 4.0                       # seconds per chord
-rng = np.random.default_rng(7)
+BAR = ST["bar"]                 # seconds per chord
+rng = np.random.default_rng(ST["seed"])
 # levels: the pad and bass are kept low, since they share the voice's range and small
 # speakers barely play them; the bells and the pad's upper octave carry the music
-PAD, AIR, BASS, BELL = 0.022, 0.014, 0.02, 0.06
+PAD, AIR, BASS, BELL = 0.022, 0.014, 0.02, ST["bell"]
 
 def hz(m):                      # midi note to Hz
     return 440.0 * 2 ** ((m - 69) / 12)
 
-# Fmaj7 - G6 - Em7 - Am7, four passes: bells sparse, full, turned around, then thinning out
-CHORDS = [[53, 57, 60, 64], [55, 59, 62, 64], [52, 55, 59, 62], [57, 60, 64, 67]]
-ROOTS = [41, 43, 40, 45]
-BELLS = [
-    [72, 76, 79, 76, 72, 69, None, None],
-    [71, 74, 76, 74, 71, None, 67, None],
-    [71, 67, 64, 67, 71, None, None, 74],
-    [72, 69, 64, 69, 72, None, 76, None],
-]
+CHORDS, ROOTS, BELLS = ST["chords"], ST["roots"], ST["bells"]
 PASSES = 4
 LOOP = BAR * len(CHORDS) * PASSES
 N = int(LOOP * SR)
@@ -96,7 +124,7 @@ for rep in range(PASSES):
             f = hz(m + 12)
             tone = (np.sin(2 * np.pi * f * bt) + 0.3 * np.sin(2 * np.pi * 2.01 * f * bt) * np.exp(-bt * 3)
                     + 0.12 * np.sin(2 * np.pi * 3.98 * f * bt) * np.exp(-bt * 6))
-            a = np.minimum(1, bt / 0.006) * np.exp(-bt * 1.7)
+            a = np.minimum(1, bt / 0.006) * np.exp(-bt * ST["decay"])
             pan = 0.5 + 0.35 * np.sin(k * 1.3 + ci)
             g = BELL * (0.8 + 0.2 * rng.random())
             add(L, t0 + k * BAR / 8 + 0.02 * rng.random(), g * (1 - pan) * 2 * tone * a)
@@ -125,4 +153,4 @@ with tempfile.TemporaryDirectory() as tmp:
     wav = os.path.join(tmp, "m.wav")
     sf.write(wav, st.astype(np.float32), SR)
     subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", "-b", "96000", wav, OUT], check=True)
-print("wrote", OUT, "%.0fs loop" % LOOP)
+print("wrote", OUT, "style %s, %.0fs loop" % (_args.style, LOOP))

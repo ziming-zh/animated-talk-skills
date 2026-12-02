@@ -121,7 +121,7 @@ Keep the article in `article/en.json` and insert it with `scripts/make_article.p
 | `make_voice.py --page talk/index.html [--lang zh] [--engine kokoro\|edge\|cosyvoice\|say] [--voice] [--rate] [--say extra.json] [--force]` | Makes `voice/<id>-<k>.m4a` for every step, remaking only changed clips and removing stale ones. The cache lives in `~/.cache/animated-talk/`. |
 | `make_article.py --page talk/index.html --article article/en.json` | Puts the article into the page |
 | `make_zh.py --src talk/index.html --narr zh/narration.json --strings zh/strings.json --article article/zh.json` | Writes `talk/zh/index.html`; read its warnings |
-| `make_music.py --out talk/music.m4a` | A 64 s seamless ambient loop |
+| `make_music.py --out talk/music.m4a [--style calm\|bright\|deep\|pulse\|dusk]` | A 48–77 s seamless ambient loop in one of five styles (`--list` describes them); default `calm` |
 | `levels.py talk/music.m4a talk/voice/start-0.m4a talk/zh/voice/start-0.m4a` | How far the music sits under the voice, and where its sound is |
 
 The TTS engines live in `~/.local/share/tts`. The scripts re-run themselves under the right venv:

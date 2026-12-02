@@ -57,6 +57,8 @@ edge-tts sends the text to Microsoft's read-aloud service, so it suits public na
 
 `make_music.py` synthesizes an original, calm, seamless ambient loop (pads, sparse bells, low bass, reverb). It uses no samples, so there is no licensing question.
 
+`make_music.py --style` picks one of five original loops: `calm` (the default, soft and even), `bright` (lighter and a little quicker), `deep` (slow and thoughtful), `pulse` (a steady running arpeggio) and `dusk` (warm). Match the style to the talk, and vary it across a series so episodes don't all sound the same. Every style keeps its melody and an upper pad layer above 400 Hz; still check each one with `levels.py`.
+
 The player starts the music with the first voice clip, whether the talk plays itself or the reader steps through by hand. It plays at volume 0.2 between clips and dips to 0.1 while the voice speaks. When the reader steps by hand, it fades out about 9 s after the last clip ends.
 
 **The music must be heard on laptop speakers.** Laptop speakers barely play below 150 Hz, and the voice covers 150–400 Hz. A loop whose sound is mostly low pads and bass disappears under the narration, even when it plays. Put the melody and an upper layer of the pad above 400 Hz, and keep the bass quiet.
