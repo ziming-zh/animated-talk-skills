@@ -44,7 +44,16 @@ How to use them:
 - **Mark the change:** a ✗ that turns into a ✓, a red ring on the failing part, a count-up on the number that matters.
 - **When simplifying a busy scene, cut text and side elements, not the animation.** The author wants the page lively, with scene transitions, a camera push, and typed and shaking elements. If the animations seem to be gone, check for a leftover test style first (see `engine.md` §8).
 
-## 5. Color meaning, kept constant across scenes
+## 5. Transitions between scenes
+
+The talk is one line, so each scene should visibly grow out of the one before it. A cut to an unrelated picture makes the viewer wonder how the two scenes relate, even when the narration bridges them.
+
+- **Carry one element over.** Open the scene on the last scene's key element, drawn by the same function at the same place, with no entrance effect (no `s`), and build the new picture from it. Then move it out of the way with `m` (often up into a header, or shrunk into a corner as a reminder) before the new content enters.
+- **Mark the scene `cont: true`** (before `id`, on the same line). The player then fades it in place, without the zoom, so the carried element stays still.
+- **Say the link first.** The first sentence of the narration names what the scene takes from the last one ("Follow these two values of g into one block").
+- **A new topic may cut.** The opening and the takeaways, or a jump to a new part with its chapter card, don't need a carried element.
+
+## 6. Color meaning, kept constant across scenes
 
 - **blue:** the spec, designs, the human-kept side;
 - **green:** passes, correct;
@@ -55,16 +64,16 @@ How to use them:
 
 Box kinds in the engine: `core`, `design`, `card`, `panel`, `code`, `term`, `tile`, `ghost`, and solid/ring variants.
 
-## 6. Chapter cards and overview
+## 7. Chapter cards and overview
 
 - **Repeated structures (part n of N) get a chapter card:** a big faint number, "PART n OF N · FROM ⟨technique⟩", the title, and the question typed out.
 - **An overview scene lists the parallel items.** They are the main point, so they get most of the stage, one per step. Each shows its question, a one-line case from the running example, and the technique it comes from.
 
-## 7. Takeaways scene
+## 8. Takeaways scene
 
-Three rows. Each has an icon that pictures the claim, a headline that states the claim, and one subline that says how to act on it.
+Three rows. Each has an icon that pictures the claim, a headline that states the claim, and one subline that says how to act on it. When the opening asked a question, the first row answers it.
 
-## 8. Check every step
+## 9. Check every step
 
 Step through every scene in the browser pane, at desktop size and at phone width (375 px). Look for:
 - overlaps and empty bands;
@@ -72,4 +81,4 @@ Step through every scene in the browser pane, at desktop size and at phone width
 - elements left over from a previous step (a missing `x`);
 - items that appear before the narration names them.
 
-Then open the article and check each still figure.
+Then check each transition: the carried element must not jump between the end of one scene and the start of the next. If the talk has an article, open it and check each still figure.

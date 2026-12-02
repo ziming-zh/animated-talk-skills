@@ -93,6 +93,9 @@ a{color:inherit}
 .stage svg.active{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease .08s, transform 1s cubic-bezier(.2,.75,.2,1) .04s}
 .stage svg.leaving{transform:scale(1.035)}
 .stage.back svg{transform:scale(1.035)} .stage.back svg.active{transform:none} .stage.back svg.leaving{transform:scale(.965) translateY(12px)}
+/* a continuous cut (a scene with cont: true): the scene opens on the last one's picture, so it fades in place, without the zoom */
+.stage.cont svg,.stage.cont svg.leaving{transform:none;transition:opacity .45s ease .25s, visibility 0s linear .7s}
+.stage.cont svg.active{transform:none;transition:opacity .3s ease}
 /* a slow camera push on the scene in view */
 .cam{transform-origin:600px 338px}
 .stage svg.active .cam{animation:cam 26s cubic-bezier(.3,0,.45,1) .2s both}
@@ -723,7 +726,7 @@ scene({
 
   /* the article under the player: written for reading, in a straight line, with a few pictures */
   let tx = "";
-  const ART = JSON.parse($("article").textContent || "{}");
+  const ART = $("article") ? JSON.parse($("article").textContent || "{}") : {}; // the article is optional
   if (ART.summary) $("transcriptBox").querySelector("summary").textContent = ART.summary;
   (ART.sections || []).forEach(sec => {
     const fi = sec.fig ? SCENES.findIndex(sc => sc.id === sec.fig.scene) : -1;
@@ -734,7 +737,7 @@ scene({
       p.link ? `<p class="cta-link"><a href="${esc(p.link.href)}" target="_blank" rel="noopener">${esc(p.link.text)}</a></p>` :
       `<ol>${p.list.map(li => `<li>${esc(li)}</li>`).join("")}</ol>`) + (j === at ? fig : "")).join("") + `</section>`;
   });
-  $("transcript").innerHTML = tx;
+  if ($("transcript")) $("transcript").innerHTML = tx;
   // a few still pictures at the turns of the story, drawn the first time the text is opened
   function still(sc, k) {
     const svg = document.createElementNS(NS, "svg");
@@ -755,7 +758,7 @@ scene({
     });
     return svg;
   }
-  $("transcriptBox").addEventListener("toggle", e => {
+  if ($("transcriptBox")) $("transcriptBox").addEventListener("toggle", e => {
     if (!e.target.open) return;
     document.querySelectorAll(".tx .frame:empty").forEach(f => f.appendChild(still(SCENES[+f.dataset.i], +f.dataset.k)));
   });
@@ -774,6 +777,7 @@ scene({
         if (sc.act !== old.act && how !== "back" && !/^practice-/.test(sc.id)) flashAct(sc.act);
       }
       stage.classList.toggle("back", how === "back");
+      stage.classList.toggle("cont", !!sc.cont && how !== "back");
       sc.el.classList.remove("leaving");
       sc.el.classList.add("active");
       if (how === "back" || reduce.matches) apply(sc, k, false);

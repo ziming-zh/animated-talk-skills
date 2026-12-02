@@ -146,6 +146,7 @@ Steps 1–3 settle the story before anything is drawn, which is the cheapest pla
 - **Draw before and after in the same layout**, so the change is the only difference.
   - Make the "before" convincingly messy.
   - When the contrast is the point, show the right way next to the wrong one.
+- **Grow each scene out of the last one.** Open on the previous scene's key element, at the same place, mark the scene `cont: true`, and build from there, so the viewer sees how the two relate. Only a new topic cuts. See `references/scenes.md` §5.
 - **Show parallel work in parallel**, side by side, not one after another.
 - **Keep it lively.** The author wants motion: scene transitions, a camera push, typed and shaking elements. When a slide is too busy, cut text and side elements, not the animation.
 - **Put the article's insights on the stage too.** If the article draws a conclusion from an example, show that conclusion on the example.

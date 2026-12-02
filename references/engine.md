@@ -43,6 +43,7 @@ The fields:
 - `title`: shown under the stage. Make it state the claim.
 - `steps`: one narration string per step. The number of steps is the number of beats in the scene.
 - `svg()`: returns SVG markup for a 1200 × 675 box. Keep content above y ≈ 560, because the subtitles cover the bottom band.
+- `cont: true` (optional, written before `id` on the same line): the scene opens on the last scene's picture, so the player fades it in place without the zoom. See `scenes.md` §5.
 
 ## 3. Step attributes: every helper takes an options object `o`
 
@@ -103,6 +104,8 @@ Colors (`col`), each with a dark-mode value:
 - **Phones:** below 720 px the rail shows only the current act, and a hint suggests turning the phone sideways.
 
 ## 6. The article inside the page
+
+The article is optional. To leave it out, delete the `<details class="transcript">` block; the player skips the article when the block is missing, and `make_zh.py` then warns that the article's summary text was not found, which is expected.
 
 `<script type="application/json" id="article">` holds `{"summary", "sections": [{"h", "p": [...], "fig"}]}`. An item in `p` is one of:
 - a string (a paragraph);

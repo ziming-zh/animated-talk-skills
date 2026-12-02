@@ -39,7 +39,7 @@ Show the spine to the author and ask what's wrong. Ask specifically: "Is any ste
 
 Problem → Opportunity → Twist → Key insight → Parts → Tool → Worked loop → Takeaways. Not every talk needs every act, but keep this order of motivation.
 
-- **Opening.** The first scene states the problem and the question the talk answers. A slogan is not an opener.
+- **Opening.** The first scene states the problem and the question the talk answers, and nothing else: the question as the title, at most one small line, and the Play button. Don't preview the answer or add a teaser picture; a dense first screen reads as the conclusion before the viewer knows the question. A slogan is not an opener.
 - **Problem.** Frame it as a pain the audience lives with, as close to their own experience as possible. Name the trade-off they face and why it costs so much.
 - **Bridge every act boundary.** End each act on its root cause, and open the next act as the answer to it: "Both cost so much for the same reason: ⟨root cause⟩. So what if ⟨root cause⟩ went away?"
 - **Opportunity.** Say what changed. Keep each opportunity the outline meant; don't let it drift into a generic one.
