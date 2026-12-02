@@ -17,6 +17,7 @@ body{{margin:0;background:var(--bg);width:1000px}} .grid{{display:grid;grid-temp
 .anim,.mv{{transition:none !important}} *{{animation:none !important}}
 </style></head><body class="instant"><div class="grid" id="g"></div>
 <script>"use strict";{story}
+(() => {{
 function frame(sc, k, open, label) {{
   const fr = document.createElement("div"); fr.className = "fr stage";
   const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 1200 675"); svg.setAttribute("class", "active");
@@ -33,9 +34,14 @@ function frame(sc, k, open, label) {{
   document.getElementById("g").appendChild(fr);
 }}
 SCENES.forEach((sc, i) => {{ if (sc.cont) {{ const p = SCENES[i - 1]; frame(p, p.steps.length - 1, false, p.id + " · end"); frame(sc, 0, true, sc.id + " · open"); }} }});
+}})();
 </script></body></html>"""
 f = out[:-4] + ".html"; open(f, "w", encoding="utf-8").write(html)
-prof = os.path.join(tempfile.gettempdir(), "animated-talk-chrome")
+prof = tempfile.mkdtemp(prefix="animated-talk-chrome-")  # one profile per run: parallel runs must not share it
+import atexit, shutil
+atexit.register(shutil.rmtree, prof, True)
 subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={prof}", f"--screenshot={out}",
                 f"--window-size=1000,{n * 281}", "--virtual-time-budget=4000", "file://" + os.path.abspath(f)], capture_output=True)
+if not os.path.isfile(out) or os.path.getmtime(out) < os.path.getmtime(f):
+    sys.exit(f"Chrome wrote no picture to {out}")
 print(n, "transitions")

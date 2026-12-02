@@ -14,7 +14,9 @@ head_links = "\n".join(re.findall(r'<link[^>]+fonts[^>]+>', src))
 story = re.search(r'<script>\s*"use strict";(.*?)/\* ---------- the player ---------- \*/', src, re.S).group(1)
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 info = json.loads(subprocess.run(["osascript", "-l", "JavaScript", "-e", story + "\nJSON.stringify(SCENES.map(s => [s.id, s.steps.length]))"], capture_output=True, text=True).stdout)
-prof = os.path.join(tempfile.gettempdir(), "animated-talk-chrome")
+prof = tempfile.mkdtemp(prefix="animated-talk-chrome-")  # one profile per run: parallel runs must not share it
+import atexit, shutil
+atexit.register(shutil.rmtree, prof, True)
 for i, (sid, n) in enumerate(info):
     if only and sid not in only: continue
     html = f"""<!doctype html><html{' data-theme="dark"' if dark else ''}><head><meta charset="utf-8">{head_links}<style>{style}
@@ -25,6 +27,7 @@ body{{margin:0;background:var(--bg);width:1200px}} .grid{{display:grid;grid-temp
 .anim,.mv{{transition:none !important}} *{{animation:none !important}}
 </style></head><body class="instant"><div class="grid" id="g"></div>
 <script>"use strict";{story}
+(() => {{
 const sc = SCENES[{i}];
 for (let k = 0; k < sc.steps.length; k++) {{
   const fr = document.createElement("div"); fr.className = "fr stage";
@@ -41,10 +44,14 @@ for (let k = 0; k < sc.steps.length; k++) {{
   const sub = document.createElement("div"); sub.className = "sub"; fr.appendChild(sub);
   document.getElementById("g").appendChild(fr);
 }}
+}})();
 </script></body></html>"""
     f = os.path.join(out, f"s{i:02d}-{sid}.html")
     open(f, "w", encoding="utf-8").write(html)
     h = math.ceil(n / 2) * 338
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={prof}", f"--screenshot={f[:-5]}.png",
                     f"--window-size=1200,{h}", "--virtual-time-budget=4000", "file://" + os.path.abspath(f)], capture_output=True)
+    png = f[:-5] + ".png"
+    if not os.path.isfile(png) or os.path.getmtime(png) < os.path.getmtime(f):
+        sys.exit(f"Chrome wrote no picture for scene {sid}")
 print("rendered to", out)

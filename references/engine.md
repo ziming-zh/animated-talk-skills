@@ -68,6 +68,8 @@ The fields:
 
 ## 4. Helpers
 
+The mono font (JetBrains Mono) has no subscript letters such as ᵢ; write a subscript with `<tspan baseline-shift="sub" font-size="70%">i</tspan>` and `raw: true` on the text.
+
 The helpers and constants below, and `NS`, `esc`, `at`, `head`, `headAnim`, `SCENES`, `scene`, `ACTS`, `RAIL`, `PARTS` and `chapter`, are already declared on the page. A story that declares one of these names again fails to load ("Cannot declare a const variable twice"); pick other names for the story's own helpers.
 
 | Helper | Draws | Notable options |
@@ -134,7 +136,7 @@ Keep the article in `article/en.json` and insert it with `scripts/make_article.p
 | `levels.py talk/music.m4a talk/voice/start-0.m4a talk/zh/voice/start-0.m4a` | How far the music sits under the voice, and where its sound is |
 | `render_cuts.py talk/index.html cuts.png` | For every `cont` scene, the previous scene's last frame next to this scene's opening frame, with headless Chrome: a carried element that jumps shows at once. |
 | `render_steps.py talk/index.html outdir [dark]` | Every step of every scene as PNGs (one per scene), with headless Chrome, to review layout without a browser pane. |
-| `check_scenes.py talk/index.html talk/zh/index.html` | Runs every scene's `svg()` under macOS JavaScriptCore, without a browser: reports script errors, scenes the build scripts can't parse, empty steps, and elements under the subtitles or off the stage. It can't see overlaps. |
+| `check_scenes.py talk/index.html talk/zh/index.html` | Runs every scene's `svg()` under macOS JavaScriptCore, without a browser: reports script errors, scenes the build scripts can't parse, empty steps, and elements under the subtitles or off the stage. It can't see overlaps. | It reads raw coordinates and ignores a parent group's `transform`, so a drawing scaled down inside a group can be reported off the stage: draw small copies in direct coordinates instead.
 
 The TTS engines live in `~/.local/share/tts`. The scripts re-run themselves under the right venv:
 
