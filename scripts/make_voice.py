@@ -29,12 +29,14 @@ TTS = os.path.expanduser("~/.local/share/tts")
 SAY = [
     (r"\bv(\d)\b", r"version \1"),
     (r"\bPhD\b", "P H D"),
+    (r"\bGPUs\b", "G P Us"),
     (r"\bGPU\b", "G P U"),
     (r"\bGCC\b", "G C C"),
     (r"\(([^)]*)\)", r", \1,"),
 ]
 SAY_ZH = [
     (r"\bv(\d)\b", r"版本\1"),
+    (r"\bGPUs\b", "G P U"),
     (r"\bGPU\b", "G P U"),
     (r"\bGCC\b", "G C C"),
     (r"(\d+(?:\.\d+)?)%", r"百分之\1"),

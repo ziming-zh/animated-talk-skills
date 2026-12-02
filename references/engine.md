@@ -64,7 +64,7 @@ The fields:
 
 ## 3b. Numbers in the narration
 
-`steps` must stay plain string literals (the build scripts read them as JSON), so the narration can't compute its numbers. Compute every number in the story, then check the narration against it: end the story with a small check that, for each step, finds each number the step says and compares it with the computed value, and throws on a mismatch. `check_scenes.py` runs the story, so a stale number then fails the check.
+`steps` must stay plain string literals (the build scripts read them as JSON), so the narration can't compute its numbers. Compute every number in the story, then check the narration against it: end the story with a small check that, for each step, finds each number the step says and compares it with the computed value, and throws on a mismatch. `check_scenes.py` runs the story, so a stale number then fails the check. Write the check's own messages in single quotes or as short ids: `make_zh.py` reports double-quoted English phrases in the story as text left on the stage.
 
 ## 4. Helpers
 
