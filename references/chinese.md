@@ -62,6 +62,7 @@ Each one must read like something a Chinese writer would say, not a translated E
    - `meta`: description and og tags.
 3. Write `article/zh.json` in the same format as the English article.
 4. Run `python3 make_zh.py --src talk/index.html --narr … --strings … --article …`, then `python3 make_voice.py --page talk/index.html --lang zh`.
+   `strings` replaces every double-quoted literal on the page that equals a key, except scene ids. So never compare a JS value against English stage text in code (`if (label === "dense")`): the Chinese page would compare against the Chinese text, or the English key would rename the value. Compare ids or numbers instead.
 5. **Read the warnings every time.**
    - A "not found" means the English changed and the Chinese entry no longer applies.
    - A step-count mismatch means a scene's Chinese narration is out of date.

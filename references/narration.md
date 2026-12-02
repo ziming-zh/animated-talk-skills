@@ -45,6 +45,8 @@ Kokoro also has other voices, and `make_voice.py` supports CosyVoice 2 and macOS
 
 edge-tts sends the text to Microsoft's read-aloud service, so it suits public narration only. That service is not an officially licensed API; the same voices are sold as Azure Speech. Tell the author this when choosing it.
 
+**Keep a talk's pronunciations in a file next to its sources, and pass it every time.** Kokoro reads a short all-caps word as a word or as letters depending on what follows it ("COO," as "coo"), and can drop a possessive. Put `[regex, replacement]` pairs in `say.json` (for example `["\\bCOO\\b", "C O O"]`) and pass `--say say.json` on every English run: the clip cache keys on the spoken text, so one run without it remakes those clips wrong.
+
 **Render all clips of one language with one engine and voice.** A run with the wrong engine leaves some clips in another voice, and a listener hears the switch at once. `make_voice.py` defaults Chinese to edge, and its cache key includes the engine and voice.
 
 ## 5. Subtitles

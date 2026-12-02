@@ -49,6 +49,7 @@ How to use them:
 The talk is one line, so each scene should visibly grow out of the one before it. A cut to an unrelated picture makes the viewer wonder how the two scenes relate, even when the narration bridges them.
 
 - **Carry one element over.** Open the scene on the last scene's key element, drawn by the same function at the same place, with no entrance effect (no `s`), and build the new picture from it. Then move it out of the way with `m` (often up into a header, or shrunk into a corner as a reminder) before the new content enters.
+- **Give a carried element a known box before moving or scaling it.** `m` moves and scales an element around the centre of its bounding box, and labels widen that box, so the element lands off target. Wrap it in a group with an invisible frame (`<rect fill="none" …>`) the size you mean, and compute `mx`, `my` and `ms` from that frame. When the next scene must open on the element already moved, draw it there with the same transform (a small `thumb()`-style helper), not by replaying the move.
 - **Mark the scene `cont: true`** (before `id`, on the same line). The player then fades it in place, without the zoom, so the carried element stays still.
 - **Say the link first.** The first sentence of the narration names what the scene takes from the last one ("Follow these two values of g into one block").
 - **A new topic may cut.** The opening and the takeaways, or a jump to a new part with its chapter card, don't need a carried element.
