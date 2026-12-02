@@ -27,7 +27,7 @@ function frame(sc, k, open, label) {{
       const on = open ? (d.s == null && (d.x == null || +d.x > 0)) : ((d.s == null || +d.s <= k) && (d.x == null || k < +d.x));
       if (on) el.classList.add("on"); }}
     if (!open && d.m != null && k >= +d.m) el.classList.add("moved");
-    if (d.count != null) el.textContent = d.fmt.replace("{{}}", Number(d.count).toFixed(+(d.dec || 0)));
+    if (d.count != null) el.textContent = d.fmt.replace("{{}}", Number(d.count).toLocaleString("en-US", {{ minimumFractionDigits: +(d.dec || 0), maximumFractionDigits: +(d.dec || 0) }}));
   }});
   fr.appendChild(svg); const lab = document.createElement("div"); lab.className = "lab"; lab.textContent = label; fr.appendChild(lab);
   document.getElementById("g").appendChild(fr);

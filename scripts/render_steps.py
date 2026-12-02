@@ -34,7 +34,7 @@ for (let k = 0; k < sc.steps.length; k++) {{
     const d = el.dataset;
     if (d.s != null || d.x != null) {{ el.classList.add("anim"); if ((d.s == null || +d.s <= k) && (d.x == null || k < +d.x)) el.classList.add("on"); }}
     if (d.m != null && k >= +d.m) el.classList.add("moved");
-    if (d.count != null) el.textContent = d.fmt.replace("{{}}", Number(d.count).toFixed(+(d.dec || 0)));
+    if (d.count != null) el.textContent = d.fmt.replace("{{}}", Number(d.count).toLocaleString("en-US", {{ minimumFractionDigits: +(d.dec || 0), maximumFractionDigits: +(d.dec || 0) }}));
   }});
   fr.appendChild(svg);
   const lab = document.createElement("div"); lab.className = "lab"; lab.textContent = sc.id + " · step " + k; fr.appendChild(lab);
