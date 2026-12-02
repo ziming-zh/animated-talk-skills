@@ -81,6 +81,11 @@ Each principle answers one of the causes in `references/reasons.md`. When unsure
 
    When the parallel items are renamed or reframed, update every place that lists them.
 
+   A correction usually holds beyond the talk it was made on. Treat it as a rule:
+   - apply it to every other talk you made or are making that has the same problem (other episodes of a series, other pages built from the same template);
+   - write it into this skill (the principle, the reference it belongs to, the template if it is mechanical), so the next talk starts with it;
+   - tell the author which other talks you changed.
+
 ## Workflow
 
 Steps 1–3 settle the story before anything is drawn, which is the cheapest place to fix it. Steps 4–7 build and polish the talk. Steps 8–10 produce the article, the Chinese version and the publication.

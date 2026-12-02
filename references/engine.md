@@ -126,6 +126,7 @@ Keep the article in `article/en.json` and insert it with `scripts/make_article.p
 | `make_zh.py --src talk/index.html --narr zh/narration.json --strings zh/strings.json --article article/zh.json` | Writes `talk/zh/index.html`; read its warnings |
 | `make_music.py --out talk/music.m4a [--style calm\|bright\|deep\|pulse\|dusk]` | A 48–77 s seamless ambient loop in one of five styles (`--list` describes them); default `calm` |
 | `levels.py talk/music.m4a talk/voice/start-0.m4a talk/zh/voice/start-0.m4a` | How far the music sits under the voice, and where its sound is |
+| `check_scenes.py talk/index.html talk/zh/index.html` | Runs every scene's `svg()` under macOS JavaScriptCore, without a browser: reports script errors, scenes the build scripts can't parse, empty steps, and elements under the subtitles or off the stage. It can't see overlaps. |
 
 The TTS engines live in `~/.local/share/tts`. The scripts re-run themselves under the right venv:
 
