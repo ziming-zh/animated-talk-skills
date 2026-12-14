@@ -9,7 +9,7 @@ under the narration. Everything is laid down circularly, so the loop is seamless
 Writes music.m4a next to the page. The player plays it whenever the voice does,
 and dips it while the voice speaks.
 
-  python3 make_music.py --out path/to/talk/music.m4a [--style calm|bright|deep|pulse|dusk]
+  python3 make_music.py --out path/to/talk/music.m4a [--style calm|bright|deep|pulse|dusk|study|library|notebook|evening]
   python3 make_music.py --list
 Runs under the Kokoro venv in ~/.local/share/tts (it needs numpy and soundfile).
 """
@@ -44,6 +44,22 @@ STYLES = {
                   chords=[[45, 52, 57, 60], [41, 53, 57, 60], [48, 52, 55, 60], [43, 50, 55, 59]], roots=[33, 29, 36, 31],
                   bells=[[69, 72, 76, 72, 69, 72, 76, 81], [69, 72, 77, 72, 69, 72, 77, 81],
                          [67, 72, 76, 72, 67, 72, 76, 79], [67, 71, 74, 71, 67, 71, 74, 79]]),
+    "study": dict(desc="unhurried and warm, for studying: Dm9 G13 Cmaj9 Am9, a sparse bell", bar=4.2, decay=1.6, bell=0.06, seed=13,
+                  chords=[[50, 57, 60, 64], [53, 59, 62, 64], [52, 55, 59, 62], [55, 60, 64, 71]], roots=[38, 43, 36, 45],
+                  bells=[[76, None, 74, 72, None, 69, None, None], [71, None, 74, None, 76, None, 74, None],
+                         [72, None, 76, 79, None, 76, None, 71], [72, None, 69, None, 67, None, None, None]]),
+    "library": dict(desc="quiet and spacious, for studying: Fmaj9 Em7 Dm9 Cmaj7, slow and soft", bar=4.6, decay=1.4, bell=0.07, seed=17,
+                  chords=[[53, 57, 60, 64], [52, 55, 59, 62], [50, 57, 60, 64], [48, 52, 55, 59]], roots=[41, 40, 38, 36],
+                  bells=[[72, None, None, 76, None, 74, None, None], [71, None, 67, None, None, 74, None, None],
+                         [69, None, 72, None, 74, None, None, None], [67, None, 71, None, None, 72, None, None]]),
+    "notebook": dict(desc="warm and gently moving, for studying: Ebmaj9 Fm9 Gm7 Abmaj7", bar=4.0, decay=1.6, bell=0.06, seed=19,
+                  chords=[[51, 55, 58, 65], [53, 56, 60, 67], [55, 58, 62, 65], [56, 60, 63, 67]], roots=[39, 41, 43, 44],
+                  bells=[[75, 74, None, 70, None, 67, None, None], [72, None, 75, None, 77, None, 75, None],
+                         [74, None, 70, None, 67, None, 70, None], [72, None, 75, 79, None, 75, None, None]]),
+    "evening": dict(desc="mellow and late, for studying: Bbmaj9 Am7 Gm9 C13", bar=4.4, decay=1.5, bell=0.08, seed=23,
+                  chords=[[46, 53, 57, 60], [45, 52, 55, 60], [43, 50, 53, 57], [48, 52, 58, 62]], roots=[34, 33, 31, 36],
+                  bells=[[74, None, 72, None, 69, None, None, 65], [72, None, 69, None, 67, None, None, None],
+                         [70, None, 74, None, 77, None, 74, None], [72, None, 70, None, 69, None, 67, None]]),
     "dusk":  dict(desc="warm and late: Ebmaj7 Cm7 Abmaj7 Bb6", bar=4.4, decay=1.5, bell=0.075, seed=5,
                   chords=[[51, 55, 58, 62], [48, 55, 58, 63], [44, 51, 55, 60], [46, 53, 55, 62]], roots=[39, 36, 44, 34],
                   bells=[[74, 70, 67, 70, 75, None, None, None], [72, 67, 63, None, 70, None, 67, None],
