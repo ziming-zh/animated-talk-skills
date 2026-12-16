@@ -6,22 +6,24 @@ voice/<scene-id>-<step>.m4a next to the page. A clip is remade only when its
 text, engine, voice or speed changed, and clips for steps that no longer exist
 are removed. Run it after every narration edit.
 
-  python3 make_voice.py --page path/to/talk/index.html                 # English: Kokoro af_bella at 1.1x
+  python3 make_voice.py --page path/to/talk/index.html                 # English: edge en-US-AndrewMultilingualNeural
   python3 make_voice.py --page path/to/talk/index.html --lang zh --engine edge   # Chinese: zh/index.html, YunjianNeural -4%
   python3 make_voice.py --page ... --say say.json   # extra pronunciations: [["\\\\bUVM\\\\b", "U V M"], ...]
   python3 make_voice.py --page ... --force          # remake every clip
 
 Engines (all set up under ~/.local/share/tts; this script re-runs itself in the right venv):
-  kokoro    kokoro-onnx in venv/, with kokoro-v1.0.onnx and voices-v1.0.bin. English default.
-            af_bella at 1.1 was chosen as lively and modern; am_michael sounded old.
-  edge      Microsoft neural voices through the edge-tts package in edge-venv/. Chinese default:
-            zh-CN-YunjianNeural at -4% (a mature male voice). English: en-US-AndrewNeural.
+  edge      Microsoft neural voices through the edge-tts package in edge-venv/. The default for both languages.
+            English: en-US-AndrewMultilingualNeural at 0% (warm and confident; its pitch moves ~14 semitones).
+            Chinese: zh-CN-YunjianNeural at -4% (a mature male voice).
+  kokoro    kokoro-onnx in venv/, with kokoro-v1.0.onnx and voices-v1.0.bin; runs locally.
+            af_bella at 1.1 was the English default until an author found it flat and sleepy next to the
+            edge voices (its pitch moves ~9 semitones); am_michael sounded old.
   cosyvoice CosyVoice 2 0.5B in cv-venv/ and cosyvoice/, cloning a short prompt clip. Sounded too young.
   say       macOS voices; download Premium ones in System Settings > Accessibility > Spoken Content.
 Kokoro's Chinese voice (zf_xiaoxiao) gets tones wrong; use edge for Chinese.
 The scene format the script looks for:  id: "x", act: N, title: "...",\n  steps: [...],\n  svg()
 """
-import argparse, hashlib, json, os, re, subprocess, sys, tempfile
+import argparse, hashlib, json, os, re, subprocess, sys, tempfile, time
 
 TTS = os.path.expanduser("~/.local/share/tts")
 
@@ -29,7 +31,8 @@ TTS = os.path.expanduser("~/.local/share/tts")
 SAY = [
     (r"\bv(\d)\b", r"version \1"),
     (r"\bPhD\b", "P H D"),
-    (r"\bGPUs\b", "G P Us"),
+    # not "G P Us": edge's Andrew reads a trailing "Us" as the word "us"
+    (r"\bGPUs\b'?", "G P U's"),
     (r"\bGPU\b", "G P U"),
     (r"\bGCC\b", "G C C"),
     (r"\(([^)]*)\)", r", \1,"),
@@ -71,8 +74,7 @@ def main():
     page = os.path.abspath(a.page)
     if a.lang == "zh":
         page = os.path.join(os.path.dirname(page), "zh/index.html")
-        a.engine = a.engine or "edge"
-    a.engine = a.engine or "kokoro"
+    a.engine = a.engine or "edge"
     out = os.path.join(os.path.dirname(page), "voice")
     cache = os.path.expanduser("~/.cache/animated-talk/%s-%s.json" % (hashlib.sha1(page.encode()).hexdigest()[:12], a.lang))
     rules = list(SAY_ZH if a.lang == "zh" else SAY)
@@ -80,15 +82,34 @@ def main():
         rules += [tuple(p) for p in json.load(open(a.say, encoding="utf-8"))]
 
     if a.engine == "edge":
-        a.voice = a.voice or ("zh-CN-YunjianNeural" if a.lang == "zh" else "en-US-AndrewNeural")
-        a.rate = a.rate if a.rate is not None else -4
+        a.voice = a.voice or ("zh-CN-YunjianNeural" if a.lang == "zh" else "en-US-AndrewMultilingualNeural")
+        # a whole percent, so "--rate 0" and the default share the clip cache's key
+        a.rate = int(a.rate) if a.rate is not None else (-4 if a.lang == "zh" else 0)
         exe = os.path.join(TTS, "edge-venv/bin/edge-tts")
         if not os.path.exists(exe):
             sys.exit("edge-tts is not set up in " + TTS + " (python3 -m venv edge-venv && edge-venv/bin/pip install edge-tts)")
 
         def render(line, path):
-            subprocess.run([exe, "--voice", a.voice, "--rate=%+d%%" % int(a.rate), "--text", line,
-                            "--write-media", path], check=True, capture_output=True)
+            # at 0 the flag is left out; edge-tts then sends its default "+0%", the same request
+            rate = ["--rate=%+d%%" % int(a.rate)] if int(a.rate) else []
+            # the service now and then sends no audio for a line it reads fine a moment later: retry
+            def once(text, dst):
+                r = subprocess.run([exe, "--voice", a.voice, *rate, "--text", text, "--write-media", dst], capture_output=True)
+                if r.returncode or not os.path.exists(dst) or not os.path.getsize(dst):
+                    return False
+                # it also now and then ends a clip early (40 words in 0.7 s); a voice speaks under 4 words a second
+                m = re.search(r"estimated duration: ([\d.]+)", subprocess.run(["afinfo", dst], capture_output=True, text=True).stdout)
+                words = len(text.split())
+                return not (m and words > 6 and words / max(float(m.group(1)), 0.01) > 6)
+            # the service drops requests now and then, more often deep into a long run: back off and retry
+            for k in range(5):
+                if once(line, path):
+                    return
+                time.sleep(3 + 4 * k)
+            # still nothing: name the sentences that fail on their own (a sentence that fails on every run
+            # needs rewording; one that fails only now was throttled, and the next run will make it)
+            bad = [x for x in re.split(r"(?<=[.?!:])\s+", line) if not once(x, path + ".part.mp3")]
+            raise NoVoice(" | ".join(bad) or line)
     elif a.engine == "cosyvoice":
         a.voice = a.voice or "zero_shot_prompt"
         a.rate = a.rate or 1.0
@@ -158,6 +179,10 @@ def check_say(voice):
         sys.exit(f'voice "{voice}" is not installed. Installed voices:\n  ' + "\n  ".join(have))
 
 
+class NoVoice(Exception):
+    """The engine gives no audio for this text, however often it is asked."""
+
+
 def run(a, render, page, out, cache_path, rules):
     os.makedirs(out, exist_ok=True)
     os.makedirs(os.path.dirname(cache_path), exist_ok=True)
@@ -168,7 +193,7 @@ def run(a, render, page, out, cache_path, rules):
     todo = steps(open(page, encoding="utf-8").read())
     if not todo:
         sys.exit("no steps found in " + page)
-    keep = set()
+    keep, failed = set(), []
     with tempfile.TemporaryDirectory() as tmp:
         for name, text in todo:
             line = spoken(text, rules)
@@ -178,9 +203,15 @@ def run(a, render, page, out, cache_path, rules):
             if not a.force and cache.get(name) == key and os.path.exists(dst):
                 continue
             raw = os.path.join(tmp, name + {"say": ".aiff", "edge": ".mp3"}.get(a.engine, ".wav"))
-            render(line, raw)
+            try:
+                render(line, raw)
+            except NoVoice as e:
+                failed.append((name, str(e)))
+                print("NO AUDIO", name, "-", e)
+                continue
             subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", "-c", "1", "-b", "48000", raw, dst], check=True)
             cache[name] = key
+            json.dump(cache, open(cache_path, "w"), indent=1)  # keep progress if a later clip stops the run
             print("made", name)
     for f in os.listdir(out):
         if f.endswith(".m4a") and f not in keep:
@@ -188,6 +219,9 @@ def run(a, render, page, out, cache_path, rules):
             print("removed", f)
     json.dump(cache, open(cache_path, "w"), indent=1)
     print(len(todo), "clips in", out)
+    if failed:
+        sys.exit("%d clips got no audio; run again (it remakes only these), and reword a sentence that fails every time:\n" % len(failed) +
+                 "\n".join(f"  {n}: {t}" for n, t in failed))
 
 
 if __name__ == "__main__":

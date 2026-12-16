@@ -7,6 +7,11 @@ The author reviews by playing the whole talk and reading the whole article, so d
 - [ ] **The line reads straight through.** List each scene's title and the first sentence of its narration, and read the list in order. It should read as the argument, with no jumps.
 - [ ] **Nothing is used before it is defined**, whether a concept, a term or a component.
 - [ ] **An abstract premise comes with the experience behind it.** Before the premise, say what the reader has felt that makes it true.
+- [ ] **Every question starts from the whole system.** Its part is lit on a map of the system before the camera pushes in, and a viewer could say, at any scene, which part of the job they are looking at.
+- [ ] **The question is concrete.** The title names the setup and what was observed; it is neither a riddle to decode nor a question common sense seems to answer.
+- [ ] **The example's odd feature has its reason**, said where it first appears, and the obvious answer is refuted before the right one, in the full talk and in every shortened version of it.
+- [ ] **No scene opens cold on an example.** The first sentence after a question has no number or symbol; a toy model says what it stands for and why it is small.
+- [ ] **Every question ends on a takeaway**, back on the whole system: a rule the reader can apply elsewhere, not a recap of the numbers.
 - [ ] **Every claim has its reason nearby.** When a reader would ask "why?", the answer comes within a sentence or two.
 - [ ] **Every turn names what breaks.** No bare "but", and no "here's the catch".
 - [ ] **The key insight is one sentence**, said plainly, and nothing next to it dilutes it.
@@ -38,6 +43,12 @@ The author reviews by playing the whole talk and reading the whole article, so d
 - [ ] **Colors keep their meaning across scenes.** No color words used as jargon.
 - [ ] **It holds at phone width and in full screen.**
 - [ ] **A viewer would get each scene without the narration**, or at least wouldn't be misled by it. If it is too abstract, draw the concrete thing.
+
+## Interactive companion
+
+- [ ] **It copies a real tool** (dashboard, profiler, config/budget, debugging steps, trace viewer) chosen from the question. See `interactive.md`.
+- [ ] **The checks in `visuals.md` §4 pass**, at desktop and phone width, in both languages.
+- [ ] **The format's headless check passes** for every preset.
 
 ## Narration
 
@@ -72,7 +83,7 @@ The author reviews by playing the whole talk and reading the whole article, so d
 ## Before publishing
 
 - [ ] **The whole talk has been played through in the browser pane**, in both languages, with no console errors.
-- [ ] **It has been stepped through by hand too.** Next goes one sentence at a time, lands at the start of each sentence, and moves on to the next step after a clip's last sentence.
+- [ ] **It has been stepped through by hand too.** Next goes one step at a time: every click changes the picture and starts that step's clip from its beginning.
 - [ ] **The URL slug names the topic.**
 - [ ] **Only the talk's files and its sources are staged.** Nothing from others' uncommitted work, and no build files.
 - [ ] **The author has said to commit and push.**

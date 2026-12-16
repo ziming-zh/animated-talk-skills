@@ -5,6 +5,8 @@ Each step's narration is one string in the scene's `steps` array. The voice read
 ## 1. How narration should sound
 
 - **Spoken, plain, precise.** Use short sentences and everyday words. Make the narration conversational, but keep the key lines exact. If the key insight sounds too casual, replace it with a plain statement of what to do.
+- **Short, but joined.** Give the reason before the instruction, and link sentences with so, but, because, which means. A run of bare five-word declaratives, lists of four or more, noun stacks ("input stall time" for "how long the GPUs waited for data"), colon pivots ("Those are gradients, not losses: keep them apart.") and "X, not Y" as the default ending all read as machine-written. Vary sentence length: a short sentence is a beat, not the norm.
+- **English is written from the story, not from another language.** When a talk also has a Chinese (or other) version, write the English as you would explain the scene to a colleague, in English order: the versions only have to agree on what each step shows and claims. A Chinese line carried over clause by clause (topic first, a checklist, a balanced maxim at the end) reads smoothly in Chinese and tiring in English.
 - **Every sentence carries the point.** If a sentence could be deleted without losing a step of the argument, delete it. Lines like "and it's a sneaky one" and "here's the catch" go.
 - **Name the point outright.** "That's a ⟨term⟩: ⟨what it means here⟩." Don't circle up to it with "So this, from the very beginning, …". On strong words like "wrong", see `story.md` §7.
 - **Nothing promotional.** A stirring line with no mechanism is cut. Say what is done and why.
@@ -33,7 +35,7 @@ Add the talk's own terms with `--say say.json`, for example `[["\\bKV\\b", "K V"
 
 | Language | Default | Notes |
 |---|---|---|
-| English | Kokoro `af_bella`, speed 1.1 | modern and lively; runs locally |
+| English | edge-tts `en-US-AndrewMultilingualNeural`, rate 0 | warm and confident; Kokoro `af_bella` sounded flat and sleepy next to it |
 | Chinese | edge-tts `zh-CN-YunjianNeural`, rate −4% | a mature male voice |
 
 Choose the voice by listening, against the weight of the content:
@@ -41,7 +43,13 @@ Choose the voice by listening, against the weight of the content:
 - A voice with wrong tones (common for Chinese in small local models) is unusable however natural it otherwise sounds.
 - Play the author two or three samples of the same sentence, and let them pick.
 
-Kokoro also has other voices, and `make_voice.py` supports CosyVoice 2 and macOS `say`. These are alternatives if the author wants a different sound.
+Other edge voices worth a sample: `en-US-EmmaMultilingualNeural` (cheerful, female) and `en-US-RogerNeural` (news style). `make_voice.py` also supports Kokoro (local, small, flatter), CosyVoice 2 and macOS `say`.
+
+When you can't listen, measure how much each sample's pitch moves: librosa's `pyin` in `cv-venv`, the 5th–95th percentile of F0 in semitones. A flat voice sits near 9 semitones, a lively one near 13–14. It ranks samples; the author's ear decides.
+
+When edge returns no audio, the service is throttling, not refusing the sentence: it answers for 5–10 minutes, then refuses a voice for about 10. Run one voice job at a time (two in parallel makes it worse) and re-run until `make_voice.py` lists no clip without audio; it remakes only those. Reword a sentence only if it fails across runs hours apart. Spell Greek letters, symbols and code identifiers as words in `say.json` (`["λ", "lambda"]`, `["__syncthreads", "sync threads"]`): what edge does with a bare symbol can't be checked without listening.
+
+A respelling made for Kokoro can read wrong in edge. Andrew reads "G P Us" as "G P us", so the default rule writes "G P U's". To check one without listening, render the respelling next to an unambiguous spelling of each reading ("G P U's", "G P us") and compare them with DTW over log-spectra: it groups with the reading the voice chose.
 
 edge-tts sends the text to Microsoft's read-aloud service, so it suits public narration only. That service is not an officially licensed API; the same voices are sold as Azure Speech. Tell the author this when choosing it.
 

@@ -42,6 +42,9 @@ Each correction from the author is treated as a pattern. Find its cause, then fi
 | `references/chinese.md` | The Chinese version |
 | `references/engine.md` | The page engine, the scene API, the scripts, preview and deploy |
 | `references/review.md` | Checklists before showing anything |
+| `references/visuals.md` | Motion, interaction and pacing for any picture |
+| `references/interactive.md` | Interactive companion pages: when one is worth making, and how |
+| `references/exemplars.md` | What the best interactive explainers do, with sources |
 | `assets/template/index.html` | Starter page: engine, player, styles, three demo scenes, a sample article |
 | `scripts/` | `make_voice.py`, `make_article.py`, `make_zh.py`, `make_music.py`, `levels.py` |
 
@@ -49,5 +52,5 @@ Each correction from the author is treated as a pattern. Find its cause, then fi
 
 The page itself is a single HTML file with no build step. The scripts need Python 3 and macOS `afconvert`. They also need text-to-speech engines in `~/.local/share/tts`; `references/engine.md` lists what each one needs:
 
-- **Kokoro**, which runs locally, for English;
-- **edge-tts** for Chinese.
+- **edge-tts** for English and Chinese;
+- **Kokoro**, which runs locally, as a fallback.

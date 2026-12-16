@@ -19,6 +19,8 @@ If the stage needs a sentence to be understood, show the thing happening instead
 - **When a scene feels busy, first remove what doesn't carry the main line.** If it is still busy, split it into two scenes, each with its own example.
 - **Don't spend three scenes on something the audience knows.**
 
+**Symbols that read as something else.** In the mono font θ looks like 0, l like 1 and O like 0: "L = θ" reads as "L = 0". Name a quantity with a word or a plain letter ("Weight w = 2", "loss = 3w"), and make labels match the names on screen (under "Worker A", write "loss", not "Lₐ"; never mix a and β as subscripts for A and B).
+
 ## 3. The text budget
 
 - **On the stage:** labels, key numbers, and at most one short line per element.
@@ -42,6 +44,7 @@ How to use them:
 - **Each step changes one thing**, the thing the narration names at that moment.
 - **Delays (`d`) order the beat inside a step:** the cause first, then the effect.
 - **Mark the change:** a ✗ that turns into a ✓, a red ring on the failing part, a count-up on the number that matters.
+- **One thing moves at a time.** Lively means something happens at the pace of the voice; busy means several things compete at once. Entrances build in 0.2–0.5 s, then hold. See `visuals.md`.
 - **When simplifying a busy scene, cut text and side elements, not the animation.** The author wants the page lively, with scene transitions, a camera push, and typed and shaking elements. If the animations seem to be gone, check for a leftover test style first (see `engine.md` §8).
 
 ## 5. Transitions between scenes

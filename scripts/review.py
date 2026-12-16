@@ -236,10 +236,15 @@ class H(SimpleHTTPRequestHandler):
         super().__init__(*a, directory=ROOT, **k)
 
     def log_message(self, fmt, *args):
-        if "__review__" in (args[0] if args else ""):
+        # send_error also logs here, with an HTTPStatus first ("code %d, message %s"): the request line
+        # below reports the same failure, so skip it
+        if fmt.startswith("code "):
             return
-        if args and len(args) > 1 and str(args[1]).startswith(("4", "5")) and not str(args[0]).endswith(".m4a"):
-            sys.stderr.write("  %s %s\n" % (args[1], args[0]))
+        a = [str(x) for x in args]
+        if not a or "__review__" in a[0] or "/favicon.ico" in a[0] or ".m4a " in a[0]:
+            return
+        if len(a) > 1 and a[1].startswith(("4", "5")):
+            sys.stderr.write("  %s %s\n" % (a[1], a[0]))
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")

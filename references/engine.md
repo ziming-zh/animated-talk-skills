@@ -96,8 +96,8 @@ Colors (`col`), each with a dark-mode value:
 ## 5. The player
 
 - **Navigation:**
-  - →, Space, Enter or a click: the next sentence. Inside a step's clip, the voice jumps to the start of the next subtitle line; after the last line, the next step.
-  - ←: back one sentence, then the previous step.
+  - →, Space, Enter or a click: the next step, so the picture changes on every click. The voice starts that step's clip from its beginning.
+  - ←: back one step.
   - Home / End: first / last step.
   - `P`: play / pause.
   - `M`: sound.

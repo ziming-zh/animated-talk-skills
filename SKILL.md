@@ -1,6 +1,6 @@
 ---
 name: animated-talk
-description: Turn a rough outline (a slide deck, talk notes, the argument of a paper or a project) into a narrated, animated web talk that readers can follow, with an SVG scene player, voice, subtitles and music, a separate article underneath for reading, and optionally a Chinese version. Use whenever the user wants to make an idea, a PPT or a research talk into an animation, an explainer video, an animated blog post or an interactive story. Also use when they give feedback on such a talk's story, slides, on-screen text, narration, voice, article or translation, or ask to publish one.
+description: Turn a rough outline (a slide deck, talk notes, the argument of a paper or a project) into a narrated, animated web talk that readers can follow, with an SVG scene player, voice, subtitles and music, a separate article underneath for reading, and optionally a Chinese version. Use whenever the user wants to make an idea, a PPT or a research talk into an animation, an explainer video, an animated blog post or an interactive story. Also use when they give feedback on such a talk's story, slides, on-screen text, narration, voice, article or translation, or ask to publish one. Also use when designing or reviewing an interactive companion page, explorable figure or simulation for such a talk (predict-then-check pages, sliders, live simulations, dashboards, profiler views, calculators), or when a page feels busy, pointless, too fast or unlike the real tool.
 ---
 
 # Animated talk: from an outline deck to a talk people can follow
@@ -57,24 +57,31 @@ Each principle answers one of the causes in `references/reasons.md`. When unsure
    - A concept the talk depends on gets its own scene before it is used.
    - A claim comes with its reason in the next breath.
    - An abstract premise starts from an experience the reader has had.
-3. **One running example everyone knows.**
+   - The example's odd feature (an item drawn twice, an outlier, an unusual setting) gets its real-world reason where it first appears, and an engineer's obvious answer gets its refutation before the right one. Otherwise the question reads as common sense or the case as rigged.
+   - The talk's question is concrete: it names the setup and what was observed, not a compressed twist to decode.
+3. **Big picture first, then zoom in, then back out.** A viewer who can't place a picture is lost in it.
+   - Open each question on the whole system the reader knows (the training job, the serving stack, the pipeline), with the part it lives in lit. Say what that part does, then what goes wrong in it. Only then push the camera into it.
+   - Before a small example, say what it stands for and why it is small ("to check every number by hand, shrink the model to one weight"). Never open a scene on numbers, symbols or a toy model.
+   - End each question back on the whole system, with one takeaway sentence the reader can apply to their own system: a rule, not a recap of the numbers.
+   - See `references/story.md` §4.
+4. **One running example everyone knows.**
    - Pick a small, familiar system and carry it through every part.
    - Never use examples that need the author's private context.
    - Never name internal projects, labs or people.
-4. **The picture carries the mechanism. The voice carries the sentences. The screen carries labels.**
+5. **The picture carries the mechanism. The voice carries the sentences. The screen carries labels.**
    - On screen: labels, key numbers, at most one short line.
    - If the screen needs a sentence, animate the thing instead.
-5. **Every sentence carries the point.**
+6. **Every sentence carries the point.**
    - No filler, no throat-clearing, no promotional lines.
    - The key insight is said in one direct sentence.
-6. **Say exactly what is true.**
+7. **Say exactly what is true.**
    - No absolutes the author can't defend.
    - No idioms a listener has to decode.
    - No words that sound clever but don't say what is done.
-7. **The video walks through; the article motivates, then zooms in.**
+8. **The video walks through; the article motivates, then zooms in.**
    - A viewer can follow a step-by-step example.
    - A reader needs the point first, then only the details that help.
-8. **A correction is a pattern, not a line.** When the author flags one sentence, fix every sentence like it:
+9. **A correction is a pattern, not a line.** When the author flags one sentence, fix every sentence like it:
    - in the narration, on the stage and in the article;
    - in both languages;
    - then re-render the voice and check again.
@@ -82,9 +89,18 @@ Each principle answers one of the causes in `references/reasons.md`. When unsure
    When the parallel items are renamed or reframed, update every place that lists them.
 
    A correction usually holds beyond the talk it was made on. Treat it as a rule:
+   - a general comment (pacing, context, takeaways, how the voice reads, how a picture is entered) is about every talk, even when the author shows it on one page: the flagged page is one instance. Re-review every sample, not only those that clearly share the flaw: every talk and every page built from it (episodes, overviews, home pages), and change each one that would read better under the new rule;
    - apply it to every other talk you made or are making that has the same problem (other episodes of a series, other pages built from the same template);
    - write it into this skill (the principle, the reference it belongs to, the template if it is mechanical), so the next talk starts with it;
    - tell the author which other talks you changed.
+10. **One thing moves at a time; the reader owns the clock.** Motion goes to what the words name right now; everything else holds still or becomes a number that updates in place.
+   - Show one instance moving and the crowd as aggregates.
+   - Build in 0.2–0.5 s, then hold.
+   - Compare side by side.
+   - State every figure's result in a sentence.
+   - Respect reduced motion.
+   - An interactive companion exists only if it passes the insight test: by acting, the reader finds out something the talk didn't let them predict. Most talks get none. A page that passes is one question and one action: the reader predicts, the page reveals the result and why, and one control shows where the talk's result stops holding. No other toggles, quizzes or walkthroughs. A page that fails is deleted with every link to it.
+   - See `references/visuals.md` and `references/interactive.md`.
 
 ## Workflow
 
@@ -173,7 +189,7 @@ Details are in `references/narration.md`.
 ### 6. Voice, subtitles and music
 
 - **Voice:** run `scripts/make_voice.py`.
-  - English: Kokoro `af_bella` at 1.1.
+  - English: edge-tts `en-US-AndrewMultilingualNeural` (Kokoro `af_bella` sounded flat and sleepy).
   - Chinese: edge-tts `zh-CN-YunjianNeural` at −4%.
   - It remakes only the clips whose text changed.
   - Re-run it after every narration edit. A narration edit isn't done until the voice matches it.
@@ -250,6 +266,9 @@ Rewrite the Chinese; don't translate it. Keep terms an engineer reads as-is in E
 | `references/chinese.md` | The Chinese version: tone, terms, natural phrasing |
 | `references/engine.md` | The page engine, the scene API, the build scripts, local preview, deploy |
 | `references/review.md` | Checklists to run before showing the author anything |
+| `references/visuals.md` | Motion, interaction and pacing for any picture: the evidence, seventeen rules, checks |
+| `references/interactive.md` | Interactive companion pages: the insight test that decides whether one exists, the one-question shape, finding the question, the earlier formats and what they left, pitfalls |
+| `references/exemplars.md` | What the best interactive explainers (Thinking Machines, Wenhao Chai, Ciechanowski, samwho, Distill, LLM Visualization, the Playbook…) do, with sources |
 | `assets/template/index.html` | The starter page: engine, player, styles, three demo scenes, a sample article |
 | `scripts/make_voice.py` | Narration clips for every step (English or Chinese) |
 | `scripts/make_article.py` | Inserts an article JSON into a page |

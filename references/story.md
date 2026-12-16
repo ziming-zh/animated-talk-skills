@@ -40,6 +40,7 @@ Show the spine to the author and ask what's wrong. Ask specifically: "Is any ste
 Problem → Opportunity → Twist → Key insight → Parts → Tool → Worked loop → Takeaways. Not every talk needs every act, but keep this order of motivation.
 
 - **Opening.** The first scene states the problem and the question the talk answers, and nothing else: the question as the title, at most one small line, and the Play button. Don't preview the answer or add a teaser picture; a dense first screen reads as the conclusion before the viewer knows the question. A slogan is not an opener.
+- **The question is concrete.** It names the setup and what was observed: which component, what changed, the number that moved ("Why did the bill rise from 6 to 9 units when all six requests succeeded?"). Not a compressed twist the reader has to decode ("Same loss, opposite update?"), and not a question common sense seems to answer ("Should the same image be read again after a restart?" reads as "no, skip it"). The same holds for a translated title and for the one-line summary wherever the talk is listed. Make the question about a mechanism the reader will meet again, not one bug in one piece of code.
 - **Problem.** Frame it as a pain the audience lives with, as close to their own experience as possible. Name the trade-off they face and why it costs so much.
 - **Bridge every act boundary.** End each act on its root cause, and open the next act as the answer to it: "Both cost so much for the same reason: ⟨root cause⟩. So what if ⟨root cause⟩ went away?"
 - **Opportunity.** Say what changed. Keep each opportunity the outline meant; don't let it drift into a generic one.
@@ -61,7 +62,19 @@ Problem → Opportunity → Twist → Key insight → Parts → Tool → Worked 
 - **Worked loop.** Run the whole thing once on the running example, including the moment the person decides.
 - **Takeaways.** Three. Each one organizes several insights into one claim plus how to act on it. Not slogans.
 
-## 4. Inside a part: linear, problem first
+## 4. Inside a part: from the whole system down, linear, problem first
+
+**Start from the whole system, then zoom in.** A picture of four boxes and two numbers means nothing until the viewer knows which part of their system it is. Every part (and every question in a series) goes:
+
+1. **Where:** the whole system the reader runs (one training job, one request through a serving stack, one step on a GPU), drawn as a few stages, with the part this question lives in lit. One sentence on what that part does.
+2. **The trouble:** the camera pushes into the lit part, and one sentence says what goes wrong there, in plain words and with no new symbols. It may end on the question.
+3. **The case:** name the real thing, then the small instance of it, then its numbers, and say why it is small ("to check every number by hand, shrink the model to one weight"). A toy model never opens a scene cold. Don't announce it with a formula ("The case stands for…", "This example represents…", "这个例子代表…"): "Norms and activations do almost no math per byte, so memory alone sets their speed. Take the core of a norm: …" says the same thing without talking about the talk. Across a series, vary how the reason for smallness is given.
+4. **The answer**, step by step, using only what the case introduced.
+5. **Back out:** the whole system again, with one takeaway sentence under the lit part: a rule the reader can apply elsewhere ("resume from what the checkpoint counted, not from what the loader had read"), not a recap of the numbers.
+
+When a series has several questions in one chapter, draw the same map for all of them, so moving from one question to the next reads as moving along the system. Signs the zoom-in is missing: the first sentence after the question has a number or a symbol in it; the viewer can't say which machine or process a box on screen is; the part ends on a number instead of a rule.
+
+Then, within the part, the order is: what goes wrong → why it goes wrong (the mechanism) → so, the practice → the example → the insight. Don't write "the first half of this practice… the second half…": connect with *so* and *because*. If a practice has two moves, the second must come out of the first.
 
 Within each part, the order is: what goes wrong → why it goes wrong (the mechanism) → so, the practice → the example → the insight. Don't write "the first half of this practice… the second half…": connect with *so* and *because*. If a practice has two moves, the second must come out of the first.
 
@@ -82,9 +95,11 @@ An insight with no reason behind it reads as a slogan. Find the deeper reason an
 - **The example must show why the mechanism matters, and tie back to the part's headline.**
   - A rule any system might have ("add a timeout") teaches nothing. Pick one that only makes sense for this problem.
   - Say how the example serves the part's claim. The reader shouldn't have to guess.
+- **Give the example's odd feature its reason, and the obvious answer its refutation.** A small example usually turns on one unusual feature: an image the sampler draws twice, a row seven times longer than the rest, zeros that are padding. Where it first appears, say why a real system has it ("twice on purpose, to balance classes"). When an engineer's first guess is wrong ("skip what was already read"), say why it fails before giving the fix. Without the reason the reader asks "why would anyone do that?", reads the case as rigged, and takes the question for common sense. A shortened version of the talk (an overview, a trailer) must keep both, even when it drops the scene that showed them: a clause is enough.
 - **Pushback in the example must teach something.** A generic truth is not pushback.
 - **On the stage, when the contrast is the point, show the right implementation next to the wrong one.**
 - **When the point is the process, don't spell out the answer.** The example serves the insight, not the solution.
+- **When the point is a mechanism (does X change Y? why does Z happen?), state the mechanism and the answer before the example.** The example then checks a claim the viewer already holds. A run of worked examples with no claim ahead of them reads as "just examples": the viewer computes every number and still can't say what was shown. If the example has several variants, group them by the question each one checks, and say that question as each group begins.
 
 ## 7. Honest claims
 
